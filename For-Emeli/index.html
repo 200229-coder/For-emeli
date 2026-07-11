@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090B" />
+    <meta name="description" content="Una experiencia romántica y emocional para Emeli" />
+    <title>For Emeli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <header class="hero section" id="hero">
+      <div class="hero__content" id="heroContent">
+        <p class="eyebrow">Para Emeli</p>
+        <h1 class="hero__title romantic-title">Feliz cumpleaños</h1>
+        <h2 class="hero__subtitle"><span class="romantic-script">Mi princesa</span> ❤️</h2>
+        <p class="hero__copy">Porque para ti, amor mío, quiero que cada instante se sienta especial</p>
+        <div class="hero__actions">
+          <button class="primary-btn" id="startButton">Comenzar</button>
+          <button class="audio-btn" id="audioButton" type="button" aria-label="Reproducir música">
+            <span class="audio-btn__icon">♫</span>
+            <span>Escuchar nuestra canción</span>
+          </button>
+        </div>
+      </div>
+      <canvas class="particle-layer" id="particleLayer"></canvas>
+      <audio id="birthdayAudio" preload="metadata" src="music/music.mp3"></audio>
+    </header>
+
+    <section class="section letter-scene" id="letterScene">
+      <div class="envelope-shell">
+        <button class="envelope" id="envelopeButton" aria-label="Abrir carta">
+          <div class="envelope__flap"></div>
+          <div class="envelope__body"></div>
+          <div class="envelope__seal"></div>
+        </button>
+        <div class="envelope__hint">Toca el sobre</div>
+      </div>
+    </section>
+
+    <section class="section letter-section" id="letterSection">
+      <div class="letter-card reveal">
+        <p class="letter-card__label">Carta</p>
+        <div class="typewriter" id="typewriter"></div>
+      </div>
+    </section>
+
+    <section class="section gift-section" id="giftSection">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Juguemos</p>
+        <h3 class="romantic-title">Elige un regalo</h3>
+        <p class="section-subtitle">Toca cada caja y deja que tu intuicion te guie</p>
+      </div>
+      <div class="gift-grid">
+        <button class="gift-card reveal" data-gift="1" type="button">
+          <span class="gift-card__wrap">
+            <span class="gift-card__lid"></span>
+            <span class="gift-card__box">
+              <span class="gift-card__icon">🎁</span>
+              <span class="gift-card__label">Regalo 1</span>
+            </span>
+          </span>
+        </button>
+        <button class="gift-card reveal" data-gift="2" type="button">
+          <span class="gift-card__wrap">
+            <span class="gift-card__lid"></span>
+            <span class="gift-card__box">
+              <span class="gift-card__icon">💝</span>
+              <span class="gift-card__label">Regalo 2</span>
+            </span>
+          </span>
+        </button>
+        <button class="gift-card reveal" data-gift="3" type="button">
+          <span class="gift-card__wrap">
+            <span class="gift-card__lid"></span>
+            <span class="gift-card__box">
+              <span class="gift-card__icon">🌷</span>
+              <span class="gift-card__label">Regalo 3</span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="gift-message" id="giftMessage">Elige uno mami.</div>
+      <div class="gift-riddle" id="giftRiddle">Hay un regalo que solo se abre cuando lo tocas con el corazón.</div>
+      <div class="gift-surprise" id="giftSurprise">
+        <p>Tu regalo es.</p>
+        <span>Un abrazo que dure un mes. Na, mentira, te lo doy mañana</span>
+      </div>
+    </section>
+
+    <section class="section memory-game-section" id="memoryGameSection">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Siguamos jugando</p>
+        <h3 class="romantic-title">Has que tu caco retenga</h3>
+        <p class="section-subtitle">Encuentra los tres pares.</p>
+      </div>
+      <div class="memory-game" id="memoryGame"></div>
+      <div class="memory-game__message" id="memoryGameMessage">Haz clic en dos cartas y encuentra el par.</div>
+    </section>
+
+    <section class="section gallery-section" id="gallerySection">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Memoria</p>
+        <h3>Algunos recuerdosss de lo que hemos sido</h3>
+      </div>
+
+      <article class="gallery-slide reveal">
+        <img src="img/foto1.jpg" alt="Primera fotografía" loading="eager" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 800%22%3E%3Crect width=%221200%22 height=%22800%22 fill=%22%2309090b%22/%3E%3Crect x=%2240%22 y=%2240%22 width=%221120%22 height=%22720%22 rx=%2240%22 fill=%22url(%23g)%22/%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23ff5c8a%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23d8b25f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x=%22600%22 y=%22420%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22white%22 font-family=%22Segoe%20UI,%20sans-serif%22%3EImagen%3C/text%3E%3C/svg%3E';" />
+        <div class="gallery-slide__copy">
+          <p>La primera vez que nos vimos con amor</p>
+        </div>
+      </article>
+
+      <article class="gallery-slide reveal">
+        <img src="img/foto2.jpg" alt="Segunda fotografía" loading="eager" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 800%22%3E%3Crect width=%221200%22 height=%22800%22 fill=%22%2309090b%22/%3E%3Crect x=%2240%22 y=%2240%22 width=%221120%22 height=%22720%22 rx=%2240%22 fill=%22url(%23g)%22/%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23ff9caf%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23ff5c8a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x=%22600%22 y=%22420%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22white%22 font-family=%22Segoe%20UI,%20sans-serif%22%3EImagen%3C/text%3E%3C/svg%3E';" />
+        <div class="gallery-slide__copy">
+          <p>Uno de los momentos que nunca olvidaremos</p>
+        </div>
+      </article>
+
+      <article class="gallery-slide reveal">
+        <img src="img/foto3.jpg" alt="Tercera fotografía" loading="eager" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 800%22%3E%3Crect width=%221200%22 height=%22800%22 fill=%22%2309090b%22/%3E%3Crect x=%2240%22 y=%2240%22 width=%221120%22 height=%22720%22 rx=%2240%22 fill=%22url(%23g)%22/%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23d8b25f%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23ff5c8a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x=%22600%22 y=%22420%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22white%22 font-family=%22Segoe%20UI,%20sans-serif%22%3EImagen%3C/text%3E%3C/svg%3E';" />
+        <div class="gallery-slide__copy">
+          <p>Como si fueramos uno solo.</p>
+        </div>
+      </article>
+
+      <article class="gallery-slide reveal">
+        <img src="img/foto4.jpg" alt="Cuarta fotografía" loading="eager" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 800%22%3E%3Crect width=%221200%22 height=%22800%22 fill=%22%2309090b%22/%3E%3Crect x=%2240%22 y=%2240%22 width=%221120%22 height=%22720%22 rx=%2240%22 fill=%22url(%23g)%22/%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23ff5c8a%22/%3E%3Cstop offset=%2250%25%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23d8b25f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x=%22600%22 y=%22420%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22white%22 font-family=%22Segoe%20UI,%20sans-serif%22%3EImagen%3C/text%3E%3C/svg%3E';" />
+        <div class="gallery-slide__copy">
+          <p>Cafe con leche, se puede casar con una muñeca de la capital.</p>
+        </div>
+      </article>
+
+      <article class="gallery-slide reveal">
+        <img src="img/foto5.jpg" alt="Quinta fotografía" loading="eager" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 800%22%3E%3Crect width=%221200%22 height=%22800%22 fill=%22%2309090b%22/%3E%3Crect x=%2240%22 y=%2240%22 width=%221120%22 height=%22720%22 rx=%2240%22 fill=%22url(%23g)%22/%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23ff9caf%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23ff5c8a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x=%22600%22 y=%22420%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22white%22 font-family=%22Segoe%20UI,%20sans-serif%22%3EImagen%3C/text%3E%3C/svg%3E';" />
+        <div class="gallery-slide__copy">
+          <p>Que hermosa mi niñaaaaaaaaa</p>
+        </div>
+      </article>
+
+      <article class="gallery-slide reveal">
+        <img src="img/foto6.jpg" alt="Sexta fotografía" loading="eager" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 800%22%3E%3Crect width=%221200%22 height=%22800%22 fill=%22%2309090b%22/%3E%3Crect x=%2240%22 y=%2240%22 width=%221120%22 height=%22720%22 rx=%2240%22 fill=%22url(%23g)%22/%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%2309090b%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23ff5c8a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x=%22600%22 y=%22420%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22white%22 font-family=%22Segoe%20UI,%20sans-serif%22%3EImagen%3C/text%3E%3C/svg%3E';" />
+        <div class="gallery-slide__copy">
+          <p>Nadie nos separara, estamos juntos por siempre.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section favorites-section" id="favoritesSection">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Amo esto de ti</p>
+        <h3>18 cosas que amo de ti</h3>
+      </div>
+      <div class="favorites-grid" id="favoritesGrid"></div>
+    </section>
+
+    <section class="section timeline-section" id="timelineSection">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Línea del tiempo</p>
+        <h3>Pequeños capítulos de algo grande</h3>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="section affirmation-screen" id="affirmationScreen">
+      <div class="affirmation-screen__content">
+        <p class="affirmation-screen__phrase" id="affirmationPhrase"></p>
+      </div>
+    </section>
+
+    <section class="section portrait-section" id="portraitSection">
+      <img src="img/portada.jpg" alt="Retrato principal" loading="eager" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 800%22%3E%3Crect width=%221200%22 height=%22800%22 fill=%22%2309090b%22/%3E%3Crect x=%2240%22 y=%2240%22 width=%221120%22 height=%22720%22 rx=%2240%22 fill=%22url(%23g)%22/%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23ff5c8a%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23d8b25f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x=%22600%22 y=%22420%22 text-anchor=%22middle%22 font-size=%2256%22 fill=%22white%22 font-family=%22Segoe%20UI,%20sans-serif%22%3EPortada%3C/text%3E%3C/svg%3E';" />
+      <div class="portrait-section__overlay">
+        <p>Si volviera a vivir mi vida...</p>
+        <h3>Volvería a buscarte un millon de veces mas.</h3>
+      </div>
+    </section>
+
+    <section class="section closing-section" id="closingSection">
+      <div class="closing-card reveal">
+        <p class="closing-card__line">Gracias por existir.</p>
+        <p class="closing-card__line">Feliz cumpleaños.</p>
+        <p class="closing-card__signature">Con amor,<br />Tu esposo❤️</p>
+      </div>
+    </section>
+
+    <section class="section final-scene" id="finalScene">
+      <div class="petal-layer" id="petalLayer"></div>
+      <button class="surprise-btn" id="surpriseButton">Una última cosa</button>
+      <div class="final-message" id="finalMessage">
+        <p>Mañana cuando me veas...</p>
+        <p>Abrazame y besame hasta que se cansen tu brazos y labios, no me sueltes nunca. TE AMO</p>
+      </div>
+    </section>
+
+    <div class="secret-badge" id="secretBadge" aria-live="polite">
+      <span>Secreto</span>
+      <p>Si llegaste hasta aquí, yo te amo mas.</p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
